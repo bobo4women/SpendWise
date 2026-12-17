@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика — SpendWise</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">Spend<span>Wise</span></div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/statistics">Статистика</a>
+            <a href="/about">О проекте</a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p class="subtitle">АНАЛИТИКА</p>
+            <h1>Твоя финансовая<br>статистика.</h1>
+            <p class="description">Следи за движением своих денег.</p>
+        </div>
+    </section>
+
+    <section class="cards">
+        <div class="card balance-card">
+            <p>Баланс</p>
+            <h2>{{ "%.2f"|format(balance) }} ₸</h2>
+        </div>
+        <div class="card">
+            <p>Доходы</p>
+            <h2 class="green">{{ "%.2f"|format(income) }} ₸</h2>
+        </div>
+        <div class="card">
+            <p>Расходы</p>
+            <h2 class="red">{{ "%.2f"|format(expenses) }} ₸</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Расходы по категориям</h2>
+        {% if categories %}
+            {% for name, value in categories.items() %}
+            <div class="category-row">
+                <div>
+                    <strong>{{ name }}</strong>
+                    <span>{{ "%.2f"|format(value) }} ₸</span>
+                </div>
+                <div class="progress">
+                    <div style="width: {{ (value / expenses * 100) if expenses > 0 else 0 }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">Пока нет расходов.</p>
+        {% endif %}
+        <a class="back-link" href="/">← Вернуться на главную</a>
+    </section>
+
+    <footer>SpendWise © 2026</footer>
+</div>
+</body>
+</html>

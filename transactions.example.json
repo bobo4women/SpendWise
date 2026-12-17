@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "title": "Зарплата",
+        "amount": 250000,
+        "category": "Работа",
+        "type": "income",
+        "date": "2026-12-01"
+    },
+    {
+        "id": 2,
+        "title": "Продукты",
+        "amount": 15000,
+        "category": "Еда",
+        "type": "expense",
+        "date": "2026-12-02"
+    },
+    {
+        "id": 3,
+        "title": "Транспорт",
+        "amount": 5000,
+        "category": "Транспорт",
+        "type": "expense",
+        "date": "2026-12-03"
+    }
+]

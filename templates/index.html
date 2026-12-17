@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise — Финансы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">Spend<span>Wise</span></div>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/statistics">Статистика</a>
+            <a href="/about">О проекте</a>
+        </nav>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p class="subtitle">ЛИЧНЫЕ ФИНАНСЫ</p>
+            <h1>Управляй своими<br>деньгами разумно.</h1>
+            <p class="description">Все доходы и расходы в одном месте.</p>
+        </div>
+        <div class="welcome-icon">₸</div>
+    </section>
+
+    <section class="cards">
+        <div class="card balance-card">
+            <p>Общий баланс</p>
+            <h2>{{ "%.2f"|format(balance) }} ₸</h2>
+            <span>Ваш текущий баланс</span>
+        </div>
+
+        <div class="card">
+            <p>Доходы</p>
+            <h2 class="green">+{{ "%.2f"|format(income) }} ₸</h2>
+            <span>Все поступления</span>
+        </div>
+
+        <div class="card">
+            <p>Расходы</p>
+            <h2 class="red">-{{ "%.2f"|format(expenses) }} ₸</h2>
+            <span>Все списания</span>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="panel form-panel">
+            <h2>Новая транзакция</h2>
+            <p class="muted">Добавь доход или расход</p>
+
+            <form action="/add" method="POST">
+
+                <label>Название</label>
+                <input type="text" name="title" placeholder="Например, Покупки" required>
+
+                <label>Сумма (₸)</label>
+                <input type="number" name="amount" min="0.01" step="0.01" placeholder="10000" required>
+
+                <label>Категория</label>
+                <select name="category">
+                    <option>Еда</option>
+                    <option>Транспорт</option>
+                    <option>Развлечения</option>
+                    <option>Работа</option>
+                    <option>Покупки</option>
+                    <option>Здоровье</option>
+                    <option>Другое</option>
+                </select>
+
+                <label>Тип операции</label>
+                <select name="type">
+                    <option value="expense">Расход</option>
+                    <option value="income">Доход</option>
+                </select>
+
+                <button type="submit">Добавить транзакцию</button>
+            </form>
+        </div>
+
+        <div class="panel transactions-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Последние операции</h2>
+                    <p class="muted">История транзакций</p>
+                </div>
+                <span class="count">{{ transactions|length }} операций</span>
+            </div>
+
+            {% if transactions %}
+                {% for item in transactions %}
+                <div class="transaction">
+                    <div class="transaction-icon">
+                        {% if item.type == "income" %}↙{% else %}↗{% endif %}
+                    </div>
+
+                    <div class="transaction-info">
+                        <strong>{{ item.title }}</strong>
+                        <span>{{ item.category }} · {{ item.date }}</span>
+                    </div>
+
+                    <div class="transaction-right">
+                        <strong class="{{ 'green' if item.type == 'income' else 'red' }}">
+                            {{ '+' if item.type == 'income' else '-' }}{{ "%.2f"|format(item.amount) }} ₸
+                        </strong>
+                        <a class="delete" href="/delete/{{ item.id }}">Удалить</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">Пока нет транзакций.</p>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <footer>SpendWise © 2026 · Учёт финансов без лишних сложностей</footer>
+
+</div>
+
+</body>
+</html>
