@@ -1,0 +1,11 @@
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = ["main.py", "test_main.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
