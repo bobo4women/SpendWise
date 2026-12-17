@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "Running Ruff..."
+python -m ruff check . || exit 1
+
+echo "Checking formatting..."
+python -m ruff format --check . || exit 1
+
+echo "Running tests..."
+python -m pytest -q || exit 1
+
+echo "All checks passed!"
