@@ -1,6 +1,7 @@
 """Сервисный слой для работы с финансовыми транзакциями."""
 
 from datetime import date
+from math import isfinite
 
 from app.models import Transaction
 from app.storage import JSONStorage
@@ -22,7 +23,7 @@ class TransactionService:
         transaction_type: str,
     ) -> Transaction:
         """Добавляет новую транзакцию после проверки данных."""
-        if not title.strip() or amount <= 0:
+        if not title.strip() or not isfinite(amount) or amount <= 0:
             raise ValueError("Некорректные данные")
 
         if transaction_type not in {"income", "expense"}:
