@@ -46,8 +46,9 @@ class TransactionService:
             date=date.today().strftime("%Y-%m-%d"),
         )
 
-        self.transactions.append(transaction)
-        self._save()
+        updated = [*self.transactions, transaction]
+        self.storage.save(updated)
+        self.transactions = updated
 
         return transaction
 
@@ -55,8 +56,10 @@ class TransactionService:
         """Удаляет транзакцию по идентификатору."""
         for transaction in self.transactions:
             if transaction.id == transaction_id:
-                self.transactions.remove(transaction)
-                self._save()
+                updated = self.transactions.copy()
+                updated.remove(transaction)
+                self.storage.save(updated)
+                self.transactions = updated
                 return True
 
         return False
