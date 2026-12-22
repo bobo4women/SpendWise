@@ -12,9 +12,8 @@ def test_failed_save(tmp_path):
     service = TransactionService(storage)
     before = service.transactions.copy()
 
-    with patch.object(storage, "save", side_effect=OSError):
-        with pytest.raises(OSError):
-            service.add_transaction("Test", 100, "Other", "expense")
+    with patch.object(storage, "save", side_effect=OSError), pytest.raises(OSError):
+        service.add_transaction("Test", 100, "Other", "expense")
 
     assert service.transactions == before
 
