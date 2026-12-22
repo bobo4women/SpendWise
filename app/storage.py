@@ -61,5 +61,10 @@ class JSONStorage:
 
         data = [item.to_dict() for item in transactions]
 
-        with self.file_path.open("w", encoding="utf-8") as file:
-            json.dump(data, file, ensure_ascii=False, indent=4)
+        temp_path = self.file_path.with_suffix(".tmp")
+        try:
+            with temp_path.open("w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=4)
+            temp_path.replace(self.file_path)
+        finally:
+            temp_path.unlink(missing_ok=True)

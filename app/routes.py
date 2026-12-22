@@ -34,6 +34,7 @@ def index() -> str:
 
     return render_template(
         "index.html",
+        error=request.args.get("error") == "1",
         transactions=service.get_sorted_transactions(),
         income=service.calculate_income(),
         expenses=service.calculate_expenses(),
@@ -63,6 +64,7 @@ def add() -> Response:
 
     except (ValueError, TypeError):
         current_app.logger.warning("Некорректные данные транзакции")
+        return redirect(url_for("main.index", error=1))
 
     return redirect(url_for("main.index"))
 
